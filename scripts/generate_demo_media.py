@@ -105,17 +105,37 @@ def render_frame() -> Image.Image:
     return image
 
 
+def guided_frame(base: Image.Image, step: int) -> Image.Image:
+    titles = (
+        "1/3 Read the synthetic report scenario",
+        "2/3 Surface contradictions and follow-up gaps",
+        "3/3 Review deterministic findings before JSON export",
+    )
+    focus_boxes = ((44, 124, 594, 630), (636, 124, 1236, 630), (44, 124, 1236, 630))
+    dimmed = Image.blend(base, Image.new("RGB", base.size, "#0b1220"), 0.35)
+    focus = focus_boxes[step]
+    dimmed.paste(base.crop(focus), focus)
+    draw = ImageDraw.Draw(dimmed)
+    draw.rounded_rectangle(focus, radius=18, outline="#38bdf8", width=4)
+    draw.rounded_rectangle((44, 98, 1236, 118), radius=8, fill="#e8f2ff")
+    text(draw, (62, 99), titles[step], 16, "#194185", True)
+    return dimmed
+
+
 def main() -> None:
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    frame = render_frame()
-    frame.save(ASSET_DIR / "demo-poster.png")
-    frames = [frame.copy() for _ in range(4)]
+    base = render_frame()
+    frames = [guided_frame(base, step) for step in range(3)]
+    frames[0].save(ASSET_DIR / "demo-poster.png")
     frames[0].save(
-        ASSET_DIR / "demo.gif", save_all=True, append_images=frames[1:], duration=650, loop=0
+        ASSET_DIR / "demo.gif", save_all=True, append_images=frames[1:], duration=3000, loop=0
     )
-    with imageio.get_writer(ASSET_DIR / "demo.mp4", fps=1, codec="libx264", quality=8) as writer:
-        for still in frames:
-            writer.append_data(np.asarray(still))
+    with imageio.get_writer(
+        ASSET_DIR / "demo.mp4", fps=6, codec="libx264", quality=8, macro_block_size=None
+    ) as writer:
+        for frame in frames:
+            for _ in range(18):
+                writer.append_data(np.asarray(frame))
 
 
 if __name__ == "__main__":

@@ -9,7 +9,9 @@
 
 `rad-report-lint` analyzes free-text radiology reports using 14 deterministic rules to identify common quality issues: contradictory laterality, normal/abnormal conflicts, modality mismatches, duplicated findings, missing comparison dates, empty impressions, recommendations without intervals, critical findings omitted from the impression, inconsistent measurements, ambiguous pronouns, excessive hedging, unexpanded abbreviations, template placeholders, and findingsâ€“impression contradictions.
 
-![rad-report-lint synthetic demo](docs/assets/demo.gif)
+[![rad-report-lint synthetic demo](docs/assets/demo.gif)](https://cdn.jsdelivr.net/gh/AKaturu/rad-report-lint@master/docs/assets/demo.mp4)
+
+[Play the full demo video](https://cdn.jsdelivr.net/gh/AKaturu/rad-report-lint@master/docs/assets/demo.mp4)
 
 ## Evidence Status
 
