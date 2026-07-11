@@ -51,6 +51,22 @@ _COMPARISON = [
     "When compared with previous study dated",
     "No prior studies available for comparison.",
 ]
+
+
+def _findings_impression_contradiction_report() -> str:
+    return "\n".join(
+        [
+            "EXAMINATION: CT Chest",
+            "COMPARISON: None.",
+            "TECHNIQUE: Standard protocol.",
+            "",
+            "FINDINGS:",
+            "There is a 12 mm nodule in the right lung.",
+            "",
+            "IMPRESSION:",
+            "The right lung is normal in appearance.",
+        ]
+    )
 _PRIOR_DATES = [
     "2025-01-15",
     "2025-03-20",
@@ -213,11 +229,7 @@ def generate_demo_report(scenario: str | None = None) -> str | None:
             laterality="", normal=True,
             use_placeholder=True,
         )),
-        "findings-impression-contradiction": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="lung",
-            laterality="right", normal=False,
-            contradictory_lat=True,
-        )),
+        "findings-impression-contradiction": _findings_impression_contradiction_report,
         "duplicated": lambda: _build_report(SyntheticReportConfig(
             modality="CT", body="liver",
             laterality="", normal=False,

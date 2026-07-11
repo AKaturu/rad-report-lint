@@ -137,13 +137,18 @@ class InconsistentMeasurements(Rule):
                 min_v = min(values)
                 if max_v > min_v * 1.2:
                     body, lat = key.split(":")
+                    variation = (
+                        f"{((max_v - min_v) / min_v) * 100:.0f}% variation"
+                        if min_v > 0
+                        else "relative variation undefined from 0mm"
+                    )
                     issues.append(
                         LintIssue(
                             rule_name=self.name,
                             severity=Severity.warning,
                             message=f"Inconsistent measurements for '{body}' "
                                     f"({lat}): {min(values):.1f}mm to "
-                                    f"{max(values):.1f}mm (>{20:.0f}% variation)",
+                                    f"{max(values):.1f}mm ({variation})",
                         )
                     )
 

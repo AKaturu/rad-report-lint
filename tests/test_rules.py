@@ -226,6 +226,7 @@ class TestIndInconsistentMeasurements:
         report = parse_report(text)
         issues = self.rule.check(report)
         assert len(issues) >= 1
+        assert "50% variation" in issues[0].message
 
     def test_empty(self):
         report = parse_report("Normal.")
