@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,9 +7,10 @@ name = "rad-report-lint"
 version = "0.1.0"
 description = "A deterministic linter for radiology reports — catch contradictions, inconsistencies, and quality gaps."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
-authors = [{ name = "Abhinav Katuru" }]
+authors = [{ name = "Abinav Katuru" }]
 keywords = [
     "radiology",
     "report-linting",
@@ -18,10 +19,10 @@ keywords = [
     "healthcare",
 ]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Intended Audience :: Healthcare Industry",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
@@ -55,6 +56,9 @@ Homepage = "https://github.com/AKaturu/rad-report-lint"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+rad_report_lint = ["py.typed"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"
@@ -73,7 +77,6 @@ quote-style = "double"
 [tool.mypy]
 python_version = "3.12"
 strict = false
-ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 no_implicit_optional = true
