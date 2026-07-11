@@ -32,7 +32,9 @@ def lint(
     ),
     text: str = typer.Option(None, help="Report text to lint (inline)"),
     json_output: bool = typer.Option(
-        False, "--json", help="Output results as JSON",
+        False,
+        "--json",
+        help="Output results as JSON",
     ),
 ):
     """Lint a radiology report for quality issues."""
@@ -60,7 +62,9 @@ def demo(
         help="Specific scenario to demonstrate",
     ),
     list_scenarios: bool = typer.Option(
-        False, "--list", help="List available demo scenarios",
+        False,
+        "--list",
+        help="List available demo scenarios",
     ),
 ):
     """Generate and lint a synthetic radiology report."""
@@ -117,7 +121,10 @@ def rules():
 @app.command()
 def check(
     file: Path = typer.Argument(  # noqa: B008
-        ..., help="Path to report text file", exists=True, readable=True,
+        ...,
+        help="Path to report text file",
+        exists=True,
+        readable=True,
     ),
 ):
     """Lint a file and exit with non-zero status if any errors found."""

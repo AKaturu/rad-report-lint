@@ -42,7 +42,7 @@ class ModalityMismatch(Rule):
                     rule_name=self.name,
                     severity=Severity.warning,
                     message=f"Modality mismatch detected: report references "
-                            f"multiple modalities ({', '.join(sorted(detected_modalities))})",
+                    f"multiple modalities ({', '.join(sorted(detected_modalities))})",
                 )
             )
 
@@ -57,9 +57,7 @@ class DuplicatedFindings(Rule):
         issues: list[LintIssue] = []
         all_text = " ".join(report.sections.values()) if report.sections else report.text
 
-        sentences = [
-            s.strip().rstrip(".!?") for s in re.split(r"[.!?]\s+", all_text) if s.strip()
-        ]
+        sentences = [s.strip().rstrip(".!?") for s in re.split(r"[.!?]\s+", all_text) if s.strip()]
         seen: dict[str, int] = {}
 
         for s in sentences:
@@ -84,10 +82,23 @@ class CriticalFindingOmitted(Rule):
     description = "Critical finding in body but not mentioned in impression"
 
     _CRITICAL_TERMS: ClassVar[list[str]] = [
-        "mass", "nodule", "fracture", "hemorrhage", "infarct",
-        "abscess", "malignancy", "cancer", "tumor", "dissection",
-        "pneumothorax", "perforation", "obstruction", "embolism",
-        "aneurysm", "stroke", "ischemia",
+        "mass",
+        "nodule",
+        "fracture",
+        "hemorrhage",
+        "infarct",
+        "abscess",
+        "malignancy",
+        "cancer",
+        "tumor",
+        "dissection",
+        "pneumothorax",
+        "perforation",
+        "obstruction",
+        "embolism",
+        "aneurysm",
+        "stroke",
+        "ischemia",
     ]
 
     def check(self, report: ParsedReport) -> list[LintIssue]:
@@ -108,8 +119,7 @@ class CriticalFindingOmitted(Rule):
                     LintIssue(
                         rule_name=self.name,
                         severity=Severity.error,
-                        message=f"'{term}' mentioned in findings but omitted "
-                                f"from impression",
+                        message=f"'{term}' mentioned in findings but omitted from impression",
                     )
                 )
 
@@ -147,8 +157,8 @@ class InconsistentMeasurements(Rule):
                             rule_name=self.name,
                             severity=Severity.warning,
                             message=f"Inconsistent measurements for '{body}' "
-                                    f"({lat}): {min(values):.1f}mm to "
-                                    f"{max(values):.1f}mm ({variation})",
+                            f"({lat}): {min(values):.1f}mm to "
+                            f"{max(values):.1f}mm ({variation})",
                         )
                     )
 

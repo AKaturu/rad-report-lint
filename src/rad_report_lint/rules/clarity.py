@@ -12,12 +12,26 @@ _AMBIGUOUS_PRONOUNS = re.compile(
 )
 
 _HEDGE_WORDS = [
-    "may", "might", "could", "possibly", "probably",
-    "likely", "unlikely", "suggestive", "suggests",
-    "cannot be excluded", "cannot exclude", "may represent",
-    "could represent", "raises the possibility",
-    "is suspected", "is considered", "appears to",
-    "seems to", "rather than", "or",
+    "may",
+    "might",
+    "could",
+    "possibly",
+    "probably",
+    "likely",
+    "unlikely",
+    "suggestive",
+    "suggests",
+    "cannot be excluded",
+    "cannot exclude",
+    "may represent",
+    "could represent",
+    "raises the possibility",
+    "is suspected",
+    "is considered",
+    "appears to",
+    "seems to",
+    "rather than",
+    "or",
 ]
 
 
@@ -34,8 +48,7 @@ class AmbiguousPronouns(Rule):
                 LintIssue(
                     rule_name=self.name,
                     severity=Severity.info,
-                    message=f"Ambiguous pronoun: '{m.group(0)}' may lack "
-                            f"a clear antecedent",
+                    message=f"Ambiguous pronoun: '{m.group(0)}' may lack a clear antecedent",
                     snippet=m.group(0),
                 )
             )
@@ -63,7 +76,7 @@ class ExcessiveHedging(Rule):
                     rule_name=self.name,
                     severity=Severity.warning,
                     message=f"Excessive hedging ({hedge_count} instances); "
-                            f"consider more definitive language",
+                    f"consider more definitive language",
                 )
             )
 

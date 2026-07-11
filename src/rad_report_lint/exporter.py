@@ -28,8 +28,7 @@ def print_lint_results(report: ParsedReport, issues: list[LintIssue]) -> None:
         for issue in filtered:
             line_info = f" [dim](line {issue.line})[/dim]" if issue.line else ""
             snippet_info = f"  [dim]`{issue.snippet}`[/dim]" if issue.snippet else ""
-            console.print(f"  [{color}]•[/{color}] [{color}]{issue.rule_name}[/{color}]"
-                          f"{line_info}")
+            console.print(f"  [{color}]•[/{color}] [{color}]{issue.rule_name}[/{color}]{line_info}")
             console.print(f"    {issue.message}{snippet_info}")
 
     console.print(f"\n[bold]Total: {len(issues)} issue(s)[/bold]")
