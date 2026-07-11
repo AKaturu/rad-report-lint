@@ -39,9 +39,7 @@ def _make_report(
         s[ReportSection.findings] = findings_text
     if impression_text:
         s[ReportSection.impression] = impression_text
-    full_text = "\n".join(
-        f"{k.value.upper()}: {v}" for k, v in s.items()
-    )
+    full_text = "\n".join(f"{k.value.upper()}: {v}" for k, v in s.items())
     return parse_report(full_text)
 
 
@@ -221,11 +219,11 @@ class TestIndInconsistentMeasurements:
         assert self.rule.check(report) == []
 
     def test_inconsistent(self):
-        text = ("A nodule measuring 10 mm in the right lung. "
-                "The nodule measures 15 mm.")
+        text = "A nodule measuring 10 mm in the right lung. The nodule measures 15 mm."
         report = parse_report(text)
         issues = self.rule.check(report)
         assert len(issues) >= 1
+        assert "50% variation" in issues[0].message
 
     def test_empty(self):
         report = parse_report("Normal.")
@@ -260,8 +258,7 @@ class TestDuplicatedFindings:
         assert self.rule.check(report) == []
 
     def test_duplicates_detected(self):
-        text = ("The liver demonstrates a 12 mm cyst. "
-                "The liver demonstrates a 12 mm cyst.")
+        text = "The liver demonstrates a 12 mm cyst. The liver demonstrates a 12 mm cyst."
         report = parse_report(text)
         issues = self.rule.check(report)
         assert len(issues) >= 1

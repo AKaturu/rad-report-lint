@@ -10,8 +10,7 @@ class Rule(ABC):
     description: str
 
     @abstractmethod
-    def check(self, report: ParsedReport) -> list[LintIssue]:
-        ...
+    def check(self, report: ParsedReport) -> list[LintIssue]: ...
 
 
 class RuleRegistry:

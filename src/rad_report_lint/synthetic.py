@@ -11,8 +11,18 @@ def _pick(seq: list[Any]) -> Any:
 
 _MODALITIES = ["CT", "MRI", "XR", "US"]
 _BODY_PARTS = [
-    "liver", "kidney", "lung", "brain", "spleen", "pancreas",
-    "thyroid", "aorta", "spine", "breast", "prostate", "bladder",
+    "liver",
+    "kidney",
+    "lung",
+    "brain",
+    "spleen",
+    "pancreas",
+    "thyroid",
+    "aorta",
+    "spine",
+    "breast",
+    "prostate",
+    "bladder",
 ]
 _LATERALITY = ["right", "left", ""]
 
@@ -35,15 +45,33 @@ _IMPRESSION_ABNORMAL = [
     "{finding} in the {body}. Recommend further evaluation.",
 ]
 _MEASUREMENTS = [
-    "8 mm", "12 mm", "15 mm", "6 mm", "22 mm", "10 mm", "5 mm",
-    "1.2 cm", "2.5 cm", "3.0 cm",
+    "8 mm",
+    "12 mm",
+    "15 mm",
+    "6 mm",
+    "22 mm",
+    "10 mm",
+    "5 mm",
+    "1.2 cm",
+    "2.5 cm",
+    "3.0 cm",
 ]
 _FINDING_TYPES = [
-    "nodule", "cyst", "lesion", "mass", "calcification",
-    "effusion", "thickening", "dilation",
+    "nodule",
+    "cyst",
+    "lesion",
+    "mass",
+    "calcification",
+    "effusion",
+    "thickening",
+    "dilation",
 ]
 _HEDGE_WORDS = [
-    "may", "could", "possibly", "likely", "suggestive of",
+    "may",
+    "could",
+    "possibly",
+    "likely",
+    "suggestive of",
 ]
 _COMPARISON = [
     "",
@@ -51,6 +79,24 @@ _COMPARISON = [
     "When compared with previous study dated",
     "No prior studies available for comparison.",
 ]
+
+
+def _findings_impression_contradiction_report() -> str:
+    return "\n".join(
+        [
+            "EXAMINATION: CT Chest",
+            "COMPARISON: None.",
+            "TECHNIQUE: Standard protocol.",
+            "",
+            "FINDINGS:",
+            "There is a 12 mm nodule in the right lung.",
+            "",
+            "IMPRESSION:",
+            "The right lung is normal in appearance.",
+        ]
+    )
+
+
 _PRIOR_DATES = [
     "2025-01-15",
     "2025-03-20",
@@ -102,9 +148,7 @@ def _build_report(cfg: SyntheticReportConfig) -> str:
     elif not cfg.normal and not cfg.conflict:
         finding_text = _pick(_ABNORMAL_STATEMENTS)
         if "{size}" in finding_text:
-            finding_text = finding_text.replace(
-                "{size}", _pick(["small", "a 12 mm", "an 8 mm"])
-            )
+            finding_text = finding_text.replace("{size}", _pick(["small", "a 12 mm", "an 8 mm"]))
         findings.append(
             finding_text.format(
                 laterality=lat_for_body if cfg.contradictory_lat else lat,
@@ -115,15 +159,18 @@ def _build_report(cfg: SyntheticReportConfig) -> str:
             )
         )
     elif cfg.conflict:
-        findings.extend([
-            _pick(_NORMAL_STATEMENTS).format(laterality=lat, body=cfg.body),
-            _pick(_ABNORMAL_STATEMENTS).format(
-                laterality=lat, body=cfg.body,
-                size=f"a {_pick(_MEASUREMENTS)}",
-                measurement=_pick(_MEASUREMENTS),
-                finding_type=_pick(_FINDING_TYPES),
-            ),
-        ])
+        findings.extend(
+            [
+                _pick(_NORMAL_STATEMENTS).format(laterality=lat, body=cfg.body),
+                _pick(_ABNORMAL_STATEMENTS).format(
+                    laterality=lat,
+                    body=cfg.body,
+                    size=f"a {_pick(_MEASUREMENTS)}",
+                    measurement=_pick(_MEASUREMENTS),
+                    finding_type=_pick(_FINDING_TYPES),
+                ),
+            ]
+        )
 
     hedge = ""
     if cfg.hedging > 0:
@@ -172,58 +219,90 @@ def _build_report(cfg: SyntheticReportConfig) -> str:
 
 def generate_demo_report(scenario: str | None = None) -> str | None:
     scenarios = {
-        "normal": lambda: _build_report(SyntheticReportConfig(
-            modality=_pick(_MODALITIES), body=_pick(_BODY_PARTS),
-            laterality=_pick(_LATERALITY).strip(), normal=True,
-        )),
-        "contradictory-laterality": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="lung",
-            laterality="right", normal=False,
-            contradictory_lat=True,
-        )),
-        "normal-abnormal-conflict": lambda: _build_report(SyntheticReportConfig(
-            modality="MRI", body="liver",
-            laterality="", normal=False,
-            conflict=True,
-        )),
-        "missing-comparison-date": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="brain",
-            laterality="", normal=False,
-            include_comparison=False,
-        )),
+        "normal": lambda: _build_report(
+            SyntheticReportConfig(
+                modality=_pick(_MODALITIES),
+                body=_pick(_BODY_PARTS),
+                laterality=_pick(_LATERALITY).strip(),
+                normal=True,
+            )
+        ),
+        "contradictory-laterality": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="CT",
+                body="lung",
+                laterality="right",
+                normal=False,
+                contradictory_lat=True,
+            )
+        ),
+        "normal-abnormal-conflict": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="MRI",
+                body="liver",
+                laterality="",
+                normal=False,
+                conflict=True,
+            )
+        ),
+        "missing-comparison-date": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="CT",
+                body="brain",
+                laterality="",
+                normal=False,
+                include_comparison=False,
+            )
+        ),
         "empty-impression": lambda: "FINDINGS: Normal examination.\n\nIMPRESSION:\n",
-        "recommendation-without-interval": lambda: _build_report(SyntheticReportConfig(
-            modality="XR", body="chest",
-            laterality="", normal=False,
-        )),
-        "critical-omitted": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="lung",
-            laterality="right", normal=False,
-            include_interval=True,
-            critical_omitted=True,
-        )),
-        "hedging": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="pancreas",
-            laterality="", normal=False,
-            include_interval=True,
-            hedging=3,
-        )),
-        "placeholder": lambda: _build_report(SyntheticReportConfig(
-            modality="MRI", body="spine",
-            laterality="", normal=True,
-            use_placeholder=True,
-        )),
-        "findings-impression-contradiction": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="lung",
-            laterality="right", normal=False,
-            contradictory_lat=True,
-        )),
-        "duplicated": lambda: _build_report(SyntheticReportConfig(
-            modality="CT", body="liver",
-            laterality="", normal=False,
-            include_interval=True,
-            duplicated_text=True,
-        )),
+        "recommendation-without-interval": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="XR",
+                body="chest",
+                laterality="",
+                normal=False,
+            )
+        ),
+        "critical-omitted": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="CT",
+                body="lung",
+                laterality="right",
+                normal=False,
+                include_interval=True,
+                critical_omitted=True,
+            )
+        ),
+        "hedging": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="CT",
+                body="pancreas",
+                laterality="",
+                normal=False,
+                include_interval=True,
+                hedging=3,
+            )
+        ),
+        "placeholder": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="MRI",
+                body="spine",
+                laterality="",
+                normal=True,
+                use_placeholder=True,
+            )
+        ),
+        "findings-impression-contradiction": _findings_impression_contradiction_report,
+        "duplicated": lambda: _build_report(
+            SyntheticReportConfig(
+                modality="CT",
+                body="liver",
+                laterality="",
+                normal=False,
+                include_interval=True,
+                duplicated_text=True,
+            )
+        ),
     }
 
     if scenario:
@@ -244,7 +323,9 @@ def generate_all_demo_reports() -> dict[str, str]:
         "07_critical_omitted": generate_demo_report("critical-omitted"),
         "08_hedging": generate_demo_report("hedging"),
         "09_placeholder": generate_demo_report("placeholder"),
-        "10_findings_impression_contradiction": generate_demo_report("findings-impression-contradiction"),
+        "10_findings_impression_contradiction": generate_demo_report(
+            "findings-impression-contradiction"
+        ),
         "11_duplicated": generate_demo_report("duplicated"),
     }
     return {k: v for k, v in reports.items() if v is not None}

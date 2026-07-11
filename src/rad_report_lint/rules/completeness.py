@@ -28,7 +28,11 @@ class MissingComparisonDate(Rule):
         has_date = bool(re.search(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b", all_text))
 
         has_age = bool(
-            re.search(r"\b\d+\s*(?:month|year|week|day)[s]?\s+(?:ago|prior|earlier|old)\b", all_text, re.IGNORECASE)
+            re.search(
+                r"\b\d+\s*(?:month|year|week|day)[s]?\s+(?:ago|prior|earlier|old)\b",
+                all_text,
+                re.IGNORECASE,
+            )
         )
 
         if not has_date and not has_age:
@@ -103,7 +107,7 @@ class RecommendationWithoutInterval(Rule):
                     rule_name=self.name,
                     severity=Severity.warning,
                     message=f"Recommendation made ({recommendation_patterns[0]}) "
-                            f"without specified interval or date",
+                    f"without specified interval or date",
                 )
             )
 

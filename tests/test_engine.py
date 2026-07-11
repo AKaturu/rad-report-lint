@@ -46,7 +46,5 @@ def test_engine_custom_registry():
     registry = default_registry()
     engine = LintEngine(registry)
     issues = engine.lint("IMPRESSION:\n")
-    empty_impression_issues = [
-        i for i in issues if i.rule_name == "empty-impression"
-    ]
+    empty_impression_issues = [i for i in issues if i.rule_name == "empty-impression"]
     assert len(empty_impression_issues) >= 1

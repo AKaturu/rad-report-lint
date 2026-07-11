@@ -19,13 +19,17 @@ class ContradictoryLaterality(Rule):
             body_lats[key].add(f.laterality)
 
         for body, lats in body_lats.items():
-            if Laterality.right in lats and Laterality.left in lats and Laterality.bilateral not in lats:
+            if (
+                Laterality.right in lats
+                and Laterality.left in lats
+                and Laterality.bilateral not in lats
+            ):
                 issues.append(
                     LintIssue(
                         rule_name=self.name,
                         severity=Severity.error,
                         message=f"Contradictory laterality for '{body}': "
-                                f"described as both right and left",
+                        f"described as both right and left",
                     )
                 )
         return issues
@@ -52,8 +56,7 @@ class NormalAbnormalConflict(Rule):
                     LintIssue(
                         rule_name=self.name,
                         severity=Severity.error,
-                        message=f"'{body_part}' ({lat}) described as both "
-                                f"normal and abnormal",
+                        message=f"'{body_part}' ({lat}) described as both normal and abnormal",
                     )
                 )
         return issues
@@ -95,8 +98,8 @@ class FindingsImpressionContradiction(Rule):
                         rule_name=self.name,
                         severity=Severity.error,
                         message=f"Findings mention abnormal '{f.body_part}' "
-                                f"({f.laterality.value}) but impression "
-                                f"describes it as normal",
+                        f"({f.laterality.value}) but impression "
+                        f"describes it as normal",
                     )
                 )
             elif f.is_normal and key in imp_abnormal_body_parts:
@@ -105,8 +108,8 @@ class FindingsImpressionContradiction(Rule):
                         rule_name=self.name,
                         severity=Severity.error,
                         message=f"Findings describe '{f.body_part}' "
-                                f"({f.laterality.value}) as normal but "
-                                f"impression mentions it as abnormal",
+                        f"({f.laterality.value}) as normal but "
+                        f"impression mentions it as abnormal",
                     )
                 )
 

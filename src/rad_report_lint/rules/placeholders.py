@@ -33,8 +33,7 @@ class TemplatePlaceholders(Rule):
                         LintIssue(
                             rule_name=self.name,
                             severity=Severity.error,
-                            message=f"Unfilled template placeholder: "
-                                    f"'{placeholder[:50]}'",
+                            message=f"Unfilled template placeholder: '{placeholder[:50]}'",
                             snippet=placeholder[:50],
                         )
                     )

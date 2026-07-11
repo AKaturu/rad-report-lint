@@ -18,21 +18,59 @@ _SECTION_PATTERN = re.compile(
 )
 
 _BODY_PARTS = [
-    "liver", "spleen", "kidney", "pancreas", "gallbladder", "adrenal",
-    "lung", "heart", "aorta", "thyroid", "brain", "cerebellum",
-    "bladder", "prostate", "uterus", "ovary", "breast", "lymph node",
-    "bone", "spine", "vertebra", "disc", "colon", "bowel",
-    "stomach", "esophagus", "muscle", "vessel", "artery", "vein",
-    "pleura", "pericardium", "peritoneum", "pelvis", "hip", "shoulder",
-    "knee", "ankle", "wrist", "elbow", "hand", "foot", "nodule",
-    "lesion", "mass", "cyst",
+    "liver",
+    "spleen",
+    "kidney",
+    "pancreas",
+    "gallbladder",
+    "adrenal",
+    "lung",
+    "heart",
+    "aorta",
+    "thyroid",
+    "brain",
+    "cerebellum",
+    "bladder",
+    "prostate",
+    "uterus",
+    "ovary",
+    "breast",
+    "lymph node",
+    "bone",
+    "spine",
+    "vertebra",
+    "disc",
+    "colon",
+    "bowel",
+    "stomach",
+    "esophagus",
+    "muscle",
+    "vessel",
+    "artery",
+    "vein",
+    "pleura",
+    "pericardium",
+    "peritoneum",
+    "pelvis",
+    "hip",
+    "shoulder",
+    "knee",
+    "ankle",
+    "wrist",
+    "elbow",
+    "hand",
+    "foot",
+    "nodule",
+    "lesion",
+    "mass",
+    "cyst",
 ]
 
 _BODY_PART_PATTERN = re.compile(
     r"(?P<laterality>(?:right|left|bilateral|midline)\s)?"
-    r"(?P<body>" + "|".join(
-        p.replace(" ", r"\s+") for p in sorted(_BODY_PARTS, key=len, reverse=True)
-    ) + r")s?\b",
+    r"(?P<body>"
+    + "|".join(p.replace(" ", r"\s+") for p in sorted(_BODY_PARTS, key=len, reverse=True))
+    + r")s?\b",
     re.IGNORECASE,
 )
 
@@ -112,9 +150,7 @@ def split_sections(text: str) -> dict[str, str]:
         m = _SECTION_PATTERN.match(line)
         if m:
             if current_section is not None:
-                sections[current_section] = " ".join(
-                    line for line in current_lines if line.strip()
-                )
+                sections[current_section] = " ".join(line for line in current_lines if line.strip())
             header = m.group("header").rstrip(":").strip().upper()
             try:
                 current_section = ReportSection(header.lower())
@@ -130,9 +166,7 @@ def split_sections(text: str) -> dict[str, str]:
                 current_lines.append(line)
 
     if current_section is not None:
-        sections[current_section] = " ".join(
-            line for line in current_lines if line.strip()
-        )
+        sections[current_section] = " ".join(line for line in current_lines if line.strip())
 
     return sections
 
