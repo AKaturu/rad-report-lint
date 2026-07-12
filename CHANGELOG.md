@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Upgraded CI and release workflows to Node 24-compatible immutable action revisions.
 - Pinned every GitHub Action dependency to an immutable commit SHA.
 - Corrected author attribution to Abinav Katuru.
 - Published PEP 561 typing metadata and removed blanket mypy import suppression.
